@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class X Internal Assessment Folios</title>
+  <meta name="description" content="Offline-capable Class X Internal Assessment, Aspirational Component, Master Mark Entry, and Subject Quarter Folio management and A4 printing system.">
+  <meta name="theme-color" content="#0f2a5c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IA Folios">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512x512.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="./icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192x192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <style id="pg">@page{size:A4 portrait;margin:7mm}</style>
+</head>
+<body>
+  <div id="pwaUpdate" class="pwa-update np" style="display:none">
+    <span>🔄 A new version of Class X IA Folios is available.</span>
+    <div class="pwa-update-actions">
+      <button id="pwaUpdateBtn" type="button" class="btn-update">Update Now</button>
+      <button id="pwaDismissBtn" type="button" class="btn-dismiss">Later</button>
+    </div>
+  </div>
+
+  <header id="top" class="np">
+    <div class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">CLASS X</span>
+        <h1>Internal Assessment Folios</h1>
+        <span id="netBadge" class="net-badge online">Online</span>
+      </div>
+      <div class="top-actions">
+        <button id="installBtn" class="btn btn-install" type="button">📲 Install App</button>
+        <button class="btn btn-accent" onclick="openAdd()">➕ Add Student</button>
+        <button class="btn" onclick="openPS()">📄 Print Layout &amp; Rows</button>
+        <button class="btn" onclick="openMG()">📐 Page Margins</button>
+        <button class="btn" onclick="openSet()">⚙ School &amp; Session Settings</button>
+        <button class="btn btn-print" onclick="window.print()">🖨 Print This Sheet</button>
+        <button class="btn btn-print" onclick="printTab(1)">🖨 Internal Assessment</button>
+        <button class="btn btn-print" onclick="printTab(0)">🖨 Aspirational Component</button>
+        <button class="btn btn-print" onclick="printAll()">🖨 All 12 Subject Sheets</button>
+      </div>
+    </div>
+    <div class="nav-rows">
+      <div id="terms" class="terms-row"></div>
+      <div id="tabs" class="tabs-row"></div>
+    </div>
+  </header>
+
+  <section id="tools" class="np"></section>
+  <div id="warn" class="np" style="display:none"></div>
+
+  <main id="wrap">
+    <div id="sheet"></div>
+  </main>
+
+  <dialog id="dlg" class="np"></dialog>
+  <dialog id="sdlg" class="np"></dialog>
+  <dialog id="pdlg" class="np"></dialog>
+  <dialog id="mdlg" class="np"></dialog>
+  <dialog id="gdlg" class="np"></dialog>
+  <dialog id="adlg" class="np"></dialog>
+
+  <script src="./js/state.js"></script>
+  <script src="./js/print.js"></script>
+  <script src="./js/distribution.js"></script>
+  <script src="./js/modals.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/pwa.js"></script>
+</body>
+</html>
